@@ -3,10 +3,10 @@
 MultiplierUpgrade::MultiplierUpgrade() : BaseComponent(), Upgrade() {}
 
 MultiplierUpgrade::MultiplierUpgrade(int id, const std::string& name, double baseCost, double costMultiplier, int level, double bonusValue)
-    : Upgrade(id, name, baseCost, costMultiplier, level, bonusValue) {}
+    : BaseComponent(id, name), Upgrade(baseCost, costMultiplier, level, bonusValue) {}
 
 MultiplierUpgrade::MultiplierUpgrade(const MultiplierUpgrade& obj)
-    : Upgrade(obj) {}
+    : BaseComponent(obj), Upgrade(obj) {}
 
 MultiplierUpgrade& MultiplierUpgrade::operator=(const MultiplierUpgrade& obj) {
     if (this != &obj) {

@@ -21,7 +21,7 @@ void Engine::init(const std::string& configFile) {
     std::ifstream file(configFile);
     if (!file.is_open()) {
         std::cerr << "config.txt not found, using default values.\n";
-        upgrades.push_back(std::make_unique<AutoClicker>(1, "Basic_Auto_Typer", 50.0, 1.2, 0, 1.0));
+        upgrades.push_back(std::make_unique<AutoClicker>(1, "Auto_Typer", 50.0, 1.2, 0, 1.0));
         upgrades.push_back(std::make_unique<MultiplierUpgrade>(2, "Heavy_Fingers", 100.0, 1.5, 0, 1.0));
         upgrades.push_back(std::make_unique<SpawnRateUpgrade>(3, "Faster_Spawn", 150.0, 1.4, 0, 0.2));
         upgrades.push_back(std::make_unique<SpawnCapUpgrade>(4, "More_Letters", 200.0, 2.0, 0, 1.0));

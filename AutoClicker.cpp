@@ -3,10 +3,10 @@
 AutoClicker::AutoClicker() : BaseComponent(), Upgrade(), timeAccumulator(0.0) {}
 
 AutoClicker::AutoClicker(int id, const std::string& name, double baseCost, double costMultiplier, int level, double bonusValue)
-    : Upgrade(id, name, baseCost, costMultiplier, level, bonusValue), timeAccumulator(0.0) {}
+    : BaseComponent(id, name), Upgrade(baseCost, costMultiplier, level, bonusValue), timeAccumulator(0.0) {}
 
 AutoClicker::AutoClicker(const AutoClicker& obj)
-    : Upgrade(obj), timeAccumulator(obj.timeAccumulator) {}
+    : BaseComponent(obj), Upgrade(obj), timeAccumulator(obj.timeAccumulator) {}
 
 AutoClicker& AutoClicker::operator=(const AutoClicker& obj) {
     if (this != &obj) {

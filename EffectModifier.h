@@ -10,7 +10,7 @@ protected:
 
 public:
     EffectModifier();
-    EffectModifier(int id, const std::string& name, double bonusValue);
+    EffectModifier(double bonusValue);
     EffectModifier(const EffectModifier& obj);
     EffectModifier& operator=(const EffectModifier& obj);
     virtual ~EffectModifier();

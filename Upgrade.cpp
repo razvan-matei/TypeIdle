@@ -1,12 +1,12 @@
 #include "Upgrade.h"
 
-Upgrade::Upgrade() : BaseComponent(), Purchasable(), EffectModifier() {}
+Upgrade::Upgrade() : Purchasable(), EffectModifier() {}
 
-Upgrade::Upgrade(int id, const std::string& name, double baseCost, double costMultiplier, int level, double bonusValue)
-    : BaseComponent(id, name), Purchasable(id, name, baseCost, costMultiplier, level), EffectModifier(id, name, bonusValue) {}
+Upgrade::Upgrade(double baseCost, double costMultiplier, int level, double bonusValue)
+    : Purchasable(baseCost, costMultiplier, level), EffectModifier(bonusValue) {}
 
 Upgrade::Upgrade(const Upgrade& obj)
-    : BaseComponent(obj), Purchasable(obj), EffectModifier(obj) {}
+    : Purchasable(obj), EffectModifier(obj) {}
 
 Upgrade& Upgrade::operator=(const Upgrade& obj) {
     if (this != &obj) {
@@ -21,11 +21,18 @@ Upgrade::~Upgrade() {}
 
 void Upgrade::print(std::ostream& os) const {
     BaseComponent::print(os); 
-    os << " " << baseCost << " " << costMultiplier << " " << level; 
-    os << " " << bonusValue; 
+    os << " " << getBaseCost() << " " << getCostMultiplier() << " " << getLevel(); 
+    os << " " << getBonusValue(); 
 }
 
 void Upgrade::read(std::istream& is) {
     BaseComponent::read(is);
-    is >> baseCost >> costMultiplier >> level >> bonusValue;
+    double bCost, cMulti, bValue;
+    int lvl;
+    is >> bCost >> cMulti >> lvl;
+    is >> bValue;
+    setBaseCost(bCost);
+    setCostMultiplier(cMulti);
+    setLevel(lvl);
+    setBonusValue(bValue);
 }

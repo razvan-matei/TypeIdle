@@ -1,12 +1,12 @@
 #include "EffectModifier.h"
 
-EffectModifier::EffectModifier() : BaseComponent(), bonusValue(0.0) {}
+EffectModifier::EffectModifier() : bonusValue(0.0) {}
 
-EffectModifier::EffectModifier(int id, const std::string& name, double bonusValue)
-    : BaseComponent(id, name), bonusValue(bonusValue) {}
+EffectModifier::EffectModifier(double bonusValue)
+    : bonusValue(bonusValue) {}
 
 EffectModifier::EffectModifier(const EffectModifier& obj)
-    : BaseComponent(obj), bonusValue(obj.bonusValue) {}
+    : bonusValue(obj.bonusValue) {}
 
 EffectModifier& EffectModifier::operator=(const EffectModifier& obj) {
     if (this != &obj) {

@@ -12,7 +12,7 @@ protected:
 
 public:
     Purchasable();
-    Purchasable(int id, const std::string& name, double baseCost, double costMultiplier, int level);
+    Purchasable(double baseCost, double costMultiplier, int level);
     Purchasable(const Purchasable& obj);
     Purchasable& operator=(const Purchasable& obj);
     virtual ~Purchasable();

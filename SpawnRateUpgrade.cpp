@@ -3,10 +3,10 @@
 SpawnRateUpgrade::SpawnRateUpgrade() : BaseComponent(), Upgrade() {}
 
 SpawnRateUpgrade::SpawnRateUpgrade(int id, const std::string& name, double baseCost, double costMultiplier, int level, double bonusValue)
-    : Upgrade(id, name, baseCost, costMultiplier, level, bonusValue) {}
+    : BaseComponent(id, name), Upgrade(baseCost, costMultiplier, level, bonusValue) {}
 
 SpawnRateUpgrade::SpawnRateUpgrade(const SpawnRateUpgrade& obj)
-    : Upgrade(obj) {}
+    : BaseComponent(obj), Upgrade(obj) {}
 
 SpawnRateUpgrade& SpawnRateUpgrade::operator=(const SpawnRateUpgrade& obj) {
     if (this != &obj) {

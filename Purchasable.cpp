@@ -1,13 +1,13 @@
 #include "Purchasable.h"
 #include <cmath>
 
-Purchasable::Purchasable() : BaseComponent(), baseCost(10.0), costMultiplier(1.15), level(0) {}
+Purchasable::Purchasable() : baseCost(10.0), costMultiplier(1.15), level(0) {}
 
-Purchasable::Purchasable(int id, const std::string& name, double baseCost, double costMultiplier, int level)
-    : BaseComponent(id, name), baseCost(baseCost), costMultiplier(costMultiplier), level(level) {}
+Purchasable::Purchasable(double baseCost, double costMultiplier, int level)
+    : baseCost(baseCost), costMultiplier(costMultiplier), level(level) {}
 
 Purchasable::Purchasable(const Purchasable& obj)
-    : BaseComponent(obj), baseCost(obj.baseCost), costMultiplier(obj.costMultiplier), level(obj.level) {}
+    : baseCost(obj.baseCost), costMultiplier(obj.costMultiplier), level(obj.level) {}
 
 Purchasable& Purchasable::operator=(const Purchasable& obj) {
     if (this != &obj) {

@@ -1,4 +1,4 @@
-AUTOCLICKER 1 Basic_Auto_Typer 50.0 1.2 0 1.0
+AUTOCLICKER 1 Auto_Typer 50.0 1.2 0 1.0
 MULTIPLIER 2 Heavy_Fingers 100.0 1.5 0 1.0
 SPAWNRATE 3 Faster_Spawn 150.0 1.4 0 0.2
 SPAWNCAP 4 More_Letters 200.0 2.0 0 1.0

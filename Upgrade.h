@@ -9,7 +9,7 @@ protected:
 
 public:
     Upgrade();
-    Upgrade(int id, const std::string& name, double baseCost, double costMultiplier, int level, double bonusValue);
+    Upgrade(double baseCost, double costMultiplier, int level, double bonusValue);
     Upgrade(const Upgrade& obj);
     Upgrade& operator=(const Upgrade& obj);
     virtual ~Upgrade();

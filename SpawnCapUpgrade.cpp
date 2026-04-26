@@ -3,10 +3,10 @@
 SpawnCapUpgrade::SpawnCapUpgrade() : BaseComponent(), Upgrade() {}
 
 SpawnCapUpgrade::SpawnCapUpgrade(int id, const std::string& name, double baseCost, double costMultiplier, int level, double bonusValue)
-    : Upgrade(id, name, baseCost, costMultiplier, level, bonusValue) {}
+    : BaseComponent(id, name), Upgrade(baseCost, costMultiplier, level, bonusValue) {}
 
 SpawnCapUpgrade::SpawnCapUpgrade(const SpawnCapUpgrade& obj)
-    : Upgrade(obj) {}
+    : BaseComponent(obj), Upgrade(obj) {}
 
 SpawnCapUpgrade& SpawnCapUpgrade::operator=(const SpawnCapUpgrade& obj) {
     if (this != &obj) {
